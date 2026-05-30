@@ -1,0 +1,53 @@
+id: scenario_05
+name: "Scenario 5 — Worst case convergence"
+description: >
+  All 20 buses within 72 minutes (8 min spacing). Maximum inner-station contention.
+
+simulation_date: "2025-01-01"
+
+route:
+  id: bengaluru_kochi
+  stops: [Bengaluru, A, B, C, D, Kochi]
+  segments:
+    - { from: Bengaluru, to: A, km: 100 }
+    - { from: A, to: B, km: 120 }
+    - { from: B, to: C, km: 100 }
+    - { from: C, to: D, km: 120 }
+    - { from: D, to: Kochi, km: 100 }
+
+physics:
+  battery_range_km: 240
+  speed_kmh: 60
+
+weights:
+  individual: 1.0
+  operator: 1.0
+  overall: 1.0
+
+stations:
+  - { id: station_A, stop: A, chargers: 1, charge_duration_min: 25 }
+  - { id: station_B, stop: B, chargers: 1, charge_duration_min: 25 }
+  - { id: station_C, stop: C, chargers: 1, charge_duration_min: 25 }
+  - { id: station_D, stop: D, chargers: 1, charge_duration_min: 25 }
+
+buses:
+  - { id: bus-BK-01, operator: kpn, direction: forward, departure: "19:00" }
+  - { id: bus-BK-02, operator: freshbus, direction: forward, departure: "19:08" }
+  - { id: bus-BK-03, operator: flixbus, direction: forward, departure: "19:16" }
+  - { id: bus-BK-04, operator: kpn, direction: forward, departure: "19:24" }
+  - { id: bus-BK-05, operator: freshbus, direction: forward, departure: "19:32" }
+  - { id: bus-BK-06, operator: flixbus, direction: forward, departure: "19:40" }
+  - { id: bus-BK-07, operator: kpn, direction: forward, departure: "19:48" }
+  - { id: bus-BK-08, operator: freshbus, direction: forward, departure: "19:56" }
+  - { id: bus-BK-09, operator: flixbus, direction: forward, departure: "20:04" }
+  - { id: bus-BK-10, operator: kpn, direction: forward, departure: "20:12" }
+  - { id: bus-KB-01, operator: freshbus, direction: reverse, departure: "19:00" }
+  - { id: bus-KB-02, operator: flixbus, direction: reverse, departure: "19:08" }
+  - { id: bus-KB-03, operator: kpn, direction: reverse, departure: "19:16" }
+  - { id: bus-KB-04, operator: freshbus, direction: reverse, departure: "19:24" }
+  - { id: bus-KB-05, operator: flixbus, direction: reverse, departure: "19:32" }
+  - { id: bus-KB-06, operator: kpn, direction: reverse, departure: "19:40" }
+  - { id: bus-KB-07, operator: freshbus, direction: reverse, departure: "19:48" }
+  - { id: bus-KB-08, operator: flixbus, direction: reverse, departure: "19:56" }
+  - { id: bus-KB-09, operator: kpn, direction: reverse, departure: "20:04" }
+  - { id: bus-KB-10, operator: freshbus, direction: reverse, departure: "20:12" }

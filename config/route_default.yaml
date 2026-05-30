@@ -1,0 +1,18 @@
+id: bengaluru_kochi
+name: Bengaluru → A → B → C → D → Kochi
+stops:
+  - Bengaluru
+  - A
+  - B
+  - C
+  - D
+  - Kochi
+segments:
+  - { from: Bengaluru, to: A, km: 100 }
+  - { from: A, to: B, km: 120 }
+  - { from: B, to: C, km: 100 }
+  - { from: C, to: D, km: 120 }
+  - { from: D, to: Kochi, km: 100 }
+endpoints:
+  - Bengaluru
+  - Kochi
